@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLARVISION — Project Framing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12324d;--blue:#2385c5;--blue-light:#e7f2fc;
+  --green:#168653;--green-light:#e5f5ec;--yellow:#d99a20;
+  --yellow-light:#fff4d9;--purple:#8b65c9;--purple-light:#f0eafb;
+  --red:#b44b34;--red-light:#fceae6;--ink:#1a1a1a;--muted:#6b6b6b;
+  --line:#e5e7eb;--surface:#fff;--page:#f9f9f9;
+  --pill-g-bg:#dcfce7;--pill-g:#166534;
+  --pill-o-bg:#ffedd5;--pill-o:#9a3412;
+  --pill-r-bg:#fee2e2;--pill-r:#991b1b;
+  --pill-p-bg:#f3e8ff;--pill-p:#6b21a8;
+  --pill-b-bg:#e0f2fe;--pill-b:#075985;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Nunito,ui-sans-serif,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+.icon-lg{width:22px;height:22px}
+.ico{width:36px;height:36px;border-radius:10px;background:#f4f7fa;color:#1769aa;display:grid;place-items:center;margin-bottom:10px}
+.eval-list .card h3 .ico{width:32px;height:32px;margin:0;background:#eef6fb;color:#1769aa}
+.scope h3{display:flex;align-items:center;gap:8px}
+.scope h3 .icon{width:18px;height:18px}
+a{color:inherit}
+.page{max-width:1050px;margin:auto;padding:32px 22px 70px}
+.hero{overflow:hidden;border-radius:24px;background:white;box-shadow:0 12px 35px #18364d12}
+.hero-image{min-height:290px;background:linear-gradient(90deg,#0c263dcc,#0c263d22),url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=85") center/cover;display:flex;align-items:end;padding:38px;color:white}
+.hero-copy{max-width:700px}
+.eyebrow,.tag{display:inline-flex;align-items:center;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{background:#ffffff24;border:1px solid #ffffff55}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1;margin:18px 0 10px;letter-spacing:-.055em}
+.hero h2{font-size:clamp(1.1rem,3vw,1.65rem);font-weight:550;margin:0 0 18px}
+.hero p{color:#e5eef5;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-meta span{border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:.8rem}
+.hero-foot{padding:24px 30px 28px}
+.hero-foot h3{margin:0 0 6px;color:var(--blue);font-size:1.2rem}
+.hero-foot p{margin:0;color:var(--muted)}
+.roadmap{margin:28px 0 48px;padding:24px;background:white;border:1px solid var(--line);border-radius:18px}
+.roadmap h2{margin:0 0 18px;font-size:1.25rem}
+.roadmap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px}
+.road-item{display:flex;align-items:center;gap:12px}
+.road-num{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;color:white;font-weight:850;flex:none}
+.road-item b{display:block;font-size:.92rem}
+.road-item small{display:block;color:var(--muted);font-size:.8rem}
+section{margin:48px 0;scroll-margin-top:20px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-num{width:48px;height:48px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex:none}
+.section-head h2{margin:0;font-size:clamp(1.45rem,4vw,2rem);letter-spacing:-.035em}
+.tag{margin-bottom:9px;background:var(--blue-light);color:#1769aa}
+.lead{font-size:1.15rem;font-weight:650;max-width:800px;margin:0 0 22px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 7px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.visual{height:175px;border-radius:12px;margin-bottom:14px;background-size:cover;background-position:center}
+.soiling{background-image:url("https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=80")}
+.defect{background-image:url("https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80")}
+.callout{padding:21px 23px;border-radius:14px;background:#fff;border:1px solid var(--line);margin:22px 0;box-shadow:0 4px 16px #18364d08}
+.callout p{margin:8px 0 0;font-weight:600;color:var(--ink)}
+.callout.green{background:#f7fbf8}
+.callout.yellow{background:#fffdf8}
+.callout.purple{background:#fbf9fe}
+.callout.red{background:#fff9f8}
+.callout .label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.objectives{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+.objective{display:flex;gap:18px;padding:17px 20px;border-bottom:1px solid var(--line);align-items:center}
+.objective:last-child{border-bottom:0}
+.objective strong{font-size:1.25rem;color:var(--blue);min-width:34px}
+.objective p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.feature{padding:16px;border:1px solid var(--line);border-radius:13px;background:white;font-weight:700;font-size:.9rem}
+.feature{display:flex;flex-direction:column;align-items:flex-start}
+.workflow{padding:22px;background:white;border:1px solid var(--line);border-radius:18px;max-width:720px;margin:auto}
+.step{padding:18px 20px;text-align:center;border-radius:13px;margin:0 auto}
+.step strong{display:block;font-size:1rem}
+.step small{display:block;margin-top:3px}
+.step.blue{background:var(--blue-light);color:#1769aa}
+.step.green{background:var(--green-light);color:#14834e}
+.step.yellow{background:var(--yellow-light);color:#815300}
+.step.purple{background:var(--purple-light);color:#513b76}
+.step.red{background:var(--red-light);color:#754236}
+.arrow{text-align:center;font-size:1.7rem;line-height:1.8;color:#91a5b5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:#fff;border-radius:9px;padding:10px;font-size:.85rem;font-weight:750}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;font-size:.9rem}
+th,td{text-align:left;padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf3f7;color:#31485b;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+.stack td:first-child{font-weight:750;width:23%}
+.stack td:nth-child(2){color:var(--blue);font-weight:700;width:27%}
+.scenarios td:first-child{font-weight:750;white-space:nowrap}
+/* —— Dataset · Notion-like style —— */
+#dataset{background:#fff;margin-left:-22px;margin-right:-22px;padding:42px 22px 48px;border-radius:0}
+#dataset .section-head{margin-bottom:8px}
+#dataset .section-num{display:none}
+#dataset .section-head h2{font-size:1.65rem;font-weight:700;letter-spacing:-.02em;color:#111}
+.ds-sub{margin:0 0 22px;color:#555;font-size:1rem;font-weight:400}
+.pill{display:inline-flex;align-items:center;border-radius:6px;padding:3px 9px;font-size:.75rem;font-weight:600;letter-spacing:0}
+.pill.green{background:var(--pill-g-bg);color:var(--pill-g)}
+.pill.orange{background:var(--pill-o-bg);color:var(--pill-o)}
+.pill.red{background:var(--pill-r-bg);color:var(--pill-r)}
+.pill.purple{background:var(--pill-p-bg);color:var(--pill-p)}
+.pill.blue{background:var(--pill-b-bg);color:var(--pill-b)}
+.pill.muted{background:#f1f1f1;color:#555}
+.analyze-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:18px 0 16px}
+.analyze-card{min-width:0}
+.analyze-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#eee}
+.analyze-card h4{margin:10px 0 6px;font-size:1rem;font-weight:700;color:#111}
+.ds-foot{margin:8px 0 0;font-size:.95rem;color:#444;line-height:1.55;max-width:820px}
+.ds-block{margin-top:40px}
+.ds-block > h3{margin:0 0 6px;font-size:1.25rem;font-weight:700;color:#111}
+.ds-block > .ds-sub{margin-bottom:18px}
+.candidate-list{border-top:1px solid var(--line)}
+.candidate{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:start;cursor:pointer;transition:background .2s}
+.candidate:hover{background:#fafafa}
+.candidate-thumb{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#eee}
+.candidate-body{min-width:0}
+.candidate h3{margin:0 0 8px;font-size:1.05rem;font-weight:700;color:#111}
+.candidate h3 .ds-link{border-bottom:1px dotted #bbb;text-decoration:none;color:inherit;transition:border-color .2s,color .2s}
+.candidate:hover h3 .ds-link{border-bottom-color:#111;color:#000}
+.candidate .badge-row{margin:0 0 8px}
+.candidate .meta{margin:0 0 8px;font-size:.88rem;color:#777}
+.candidate ul{margin:4px 0 10px;padding-left:20px;color:#222;font-size:.92rem}
+.candidate li{margin:4px 0}
+.candidate .limit{margin:0 0 10px;font-size:.86rem;color:#777;line-height:1.45}
+.candidate .limit b{font-weight:600;color:#666}
+.ext-link{display:inline;color:#111;font-size:.9rem;font-weight:500;text-decoration:none;border-bottom:1px solid transparent}
+.ext-link:hover{border-bottom-color:#111}
+.source-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#f1f1f1;border-radius:999px;padding:4px 10px 4px 6px;font-size:.75rem;color:#555;font-weight:500}
+.source-chip i{width:16px;height:16px;border-radius:50%;background:#ccc;display:inline-block;flex:none}
+.fit-table{border:0;border-radius:0;background:transparent}
+.fit-table th{background:transparent;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0;font-size:.9rem;color:#111;font-weight:700;padding:12px 10px}
+.fit-table td{border-bottom:1px solid var(--line);padding:12px 10px;font-size:.9rem}
+.fit-table .yes{display:inline-flex;border-radius:6px;padding:2px 8px;background:var(--pill-g-bg);color:var(--pill-g);font-weight:600;font-size:.78rem}
+.fit-table .no{color:#aaa;font-size:.88rem}
+.fit-table .lim{color:#9a3412;font-size:.88rem}
+.combo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 20px}
+.combo h3{display:none}
+.combo-item{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.combo-item:last-child{border-bottom:0}
+.combo-item h4{margin:0 0 3px;font-size:.98rem;font-weight:700}
+.combo-item p{margin:0;color:#666;font-size:.9rem}
+.ds-note{margin:14px 0 0;font-size:.92rem;color:#555}
+.ds-note b{color:#111}
+/* modal — clean white */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,15,15,.45);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(680px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.22);animation:riseIn .28s ease}
+.modal-hero{height:160px;background-size:cover;background-position:center;border-radius:12px 12px 0 0}
+.modal-body{padding:22px 26px 28px;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:6px;border:0;background:#f1f1f1;color:#333;font-size:1.15rem;cursor:pointer;line-height:1}
+.modal-close:hover{background:#e5e5e5}
+.modal h2{margin:8px 0 6px;font-size:1.45rem;font-weight:700;letter-spacing:-.02em;color:#111}
+.modal .meta{color:#777;font-size:.88rem;margin:0 0 14px}
+.modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.modal-stat{background:#f7f7f7;border-radius:8px;padding:12px;text-align:center}
+.modal-stat b{display:block;font-size:1.05rem;color:#111}
+.modal-stat span{font-size:.7rem;color:#777;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.modal a.primary{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:#111;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px dotted #999}
+.modal a.primary:hover{border-bottom-color:#111}
+.ds-status{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:680px){
+ #dataset{margin-left:-13px;margin-right:-13px;padding:28px 13px 36px}
+ .analyze-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .candidate{grid-template-columns:72px 1fr;gap:12px}
+ .candidate-thumb{width:72px;height:72px}
+ .combo-item{grid-template-columns:1fr}
+ .modal-stats{grid-template-columns:1fr 1fr}
+}
+.eval-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.eval-list .card h3{display:flex;align-items:center;gap:9px}
+.eval-list .card h3 span{font-size:1.25rem}
+ul{padding-left:20px;margin:9px 0 0}
+li{margin:5px 0}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.team-card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.team-banner{padding:15px 19px;color:white}
+.team-banner h3{font-size:1.4rem;margin:0}
+.team-banner small{opacity:.85;letter-spacing:.08em;font-weight:800}
+.team-body{padding:20px}
+.team-body h4{margin:0 0 8px}
+.shared{margin-top:16px;background:var(--purple-light);border:1px solid #e0d5f3;border-radius:15px;padding:20px}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scope{border-radius:16px;padding:22px;background:white;border:1px solid var(--line)}
+.scope.current{border:1px solid var(--green)}
+.scope.future{border:1px solid var(--purple)}
+.scope h3{margin:0 0 10px}
+.scope.current h3{color:var(--green)}
+.scope.future h3{color:var(--purple)}
+.final{margin-top:55px;border-radius:22px;overflow:hidden;background:var(--navy);color:white}
+.final-image{height:230px;background:linear-gradient(0deg,#12324d 0%,#12324d10 100%),url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=85") center/cover}
+.final-copy{padding:30px}
+.final-copy h2{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;max-width:700px;margin:0 0 14px}
+.final-copy p{color:#d8e7f1;max-width:750px}
+.final-meta{border-top:1px solid #486276;padding-top:16px;margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;font-size:.85rem}
+.checklist{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+.checklist label{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
+.checklist input{accent-color:var(--blue);margin-top:5px;width:16px;height:16px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:38px}
+@media(max-width:680px){
+ .page{padding:16px 13px 45px}.hero-image{min-height:260px;padding:24px}.hero-foot{padding:20px}
+ .roadmap-grid,.grid,.team-grid,.scope-grid,.eval-list,.blank-lines{grid-template-columns:1fr}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ table{display:block;overflow-x:auto;white-space:normal}
+ th,td{min-width:145px;padding:11px}
+ .workflow{padding:14px}
+}
+@media print{
+ body{background:white}.page{max-width:none;padding:0}.roadmap,.card,.workflow,.checklist{break-inside:avoid}
+ section{break-inside:avoid;margin:30px 0}.hero,.final{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="hero-image">
+      <div class="hero-copy">
+        <span class="eyebrow">Semester project · 2026–2027 · 20% assessment</span>
+        <h1>SOLARVISION</h1>
+        <h2>Intelligent Solar Panel Inspection &amp; Maintenance Tracking</h2>
+        <p>Computer Vision · Object Detection · Visual Tracking · Condition Analysis</p>
+        <div class="hero-meta"><span>TEAM · SAFA</span><span>TEAM · YAHIA</span><span>Visual Tracking &amp; Intelligent Applications</span></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <h3>The vision</h3>
+      <p>Monitor solar panel conditions using computer vision, track inspected panels over time, identify maintenance needs, and evaluate the effectiveness of maintenance interventions.</p>
+    </div>
+  </header>
+
+  <nav class="roadmap">
+    <h2>Presentation roadmap</h2>
+    <div class="roadmap-grid">
+      <div class="road-item"><span class="road-num" style="background:var(--blue)">01</span><div><b>Problem &amp; motivation</b><small>Why solar panel inspection matters</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--blue)">02</span><div><b>Project objectives</b><small>What SolarVision will actually do</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--green)">03</span><div><b>Proposed solution</b><small>Detection, tracking and condition analysis</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--green)">04</span><div><b>Comparative study</b><small>Compare possible technical approaches</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--yellow)">05</span><div><b>Technical architecture</b><small>Models, libraries and application logic</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--yellow)">06</span><div><b><a href="#dataset" style="text-decoration:none">Dataset explorer</a></b><small>Open candidates · fit matrix · shortlist</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--purple)">07</span><div><b>Evaluation plan</b><small>How we measure detection, tracking and the app</small></div></div>
+      <div class="road-item"><span class="road-num" style="background:var(--red)">08</span><div><b>Scope &amp; roadmap</b><small>What we deliver now and what comes later</small></div></div>
+    </div>
+  </nav>
+
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Problem &amp; motivation</h2></div>
+    <span class="tag">Problem statement</span>
+    <p class="lead">Solar installations require regular inspection and maintenance.</p>
+    <p class="muted">Photovoltaic panels are exposed to environmental conditions that can affect their visible condition and potentially their energy performance.</p>
+    <div class="grid">
+      <article class="card"><div class="visual soiling"></div><h3>Soiling</h3><p>Dust, dirt and accumulated deposits on panel surfaces.</p></article>
+      <article class="card"><div class="visual defect"></div><h3>Visible defects</h3><p>Cracks, surface damage and visible abnormalities.</p></article>
+    </div>
+    <article class="card" style="margin-top:16px"><h3>The challenges we want to address</h3>
+      <ul><li>Manual inspection can be time-consuming, especially across large installations.</li><li>Inspection results may be difficult to centralize and compare over time.</li><li>It can be difficult to identify which panels have already been inspected.</li><li>Maintenance effectiveness needs to be evaluated after an intervention.</li></ul>
+    </article>
+    <div class="callout"><div class="label">Our problem statement</div><p>How can computer vision and visual tracking help monitor photovoltaic panel conditions, identify maintenance needs, and evaluate the effectiveness of maintenance interventions over time?</p></div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>Project objectives</h2></div>
+    <span class="tag">What we want to achieve</span>
+    <h3>Main objective</h3>
+    <p class="lead">Develop an intelligent visual monitoring system that detects and tracks solar panels, analyzes their visible condition, and uses tracking information to support maintenance monitoring.</p>
+    <h3>Specific objectives</h3>
+    <div class="objectives">
+      <div class="objective"><strong>01</strong><div><b>Panel detection</b><p>Detect solar panels in images and video sequences.</p></div></div>
+      <div class="objective"><strong>02</strong><div><b>Visual tracking</b><p>Track detected panels across consecutive frames and maintain tracking IDs.</p></div></div>
+      <div class="objective"><strong>03</strong><div><b>Condition analysis</b><p>Analyze visible conditions, particularly soiling and surface defects.</p></div></div>
+      <div class="objective"><strong>04</strong><div><b>Inspection records</b><p>Associate observations with tracked panels to create inspection records.</p></div></div>
+      <div class="objective"><strong>05</strong><div><b>Maintenance monitoring</b><p>Monitor maintenance status and inspection coverage.</p></div></div>
+      <div class="objective"><strong>06</strong><div><b>Before-and-after comparison</b><p>Compare conditions when videos of the same panel are available.</p></div></div>
+    </div>
+    <h3 style="margin-top:24px">Expected application features</h3>
+    <div class="feature-grid">
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>Panel detection</div>
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19c2-6 4-8 8-8s6 2 8-8"/><circle cx="4" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="3" r="1.5" fill="currentColor" stroke="none"/></svg></span>Visual tracking</div>
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2.7s5 5.1 5 8.8a5 5 0 0 1-10 0c0-3.7 5-8.8 5-8.8z"/></svg></span>Soiling analysis</div>
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 3 20h18L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span>Defect analysis</div>
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span>Maintenance tracking</div>
+      <div class="feature"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>Condition comparison</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num" style="background:var(--green)">03</span><h2>Proposed solution: How SolarVision works</h2></div>
+    <span class="tag" style="background:var(--green-light);color:var(--green)">System workflow</span>
+    <p class="muted">The project combines two computer vision tasks with a tracking-based application layer.</p>
+    <h3>End-to-end processing workflow</h3>
+    <div class="workflow">
+      <div class="step blue"><strong>01 · VIDEO INPUT</strong><small>Drone / camera / recorded video</small></div><div class="arrow">↓</div>
+      <div class="step blue"><strong>02 · YOLO — Solar panel detection</strong><small>Locate panels in each frame</small></div><div class="arrow">↓</div>
+      <div class="step green"><strong>03 · ByteTrack — Object tracking</strong><small>Associate detections across frames and assign tracking IDs</small></div><div class="arrow">↓</div>
+      <div class="step yellow"><strong>04 · PANEL CONDITION ANALYSIS</strong><div class="mini-grid"><div class="mini">Soiling<br><small>Dust / dirt analysis</small></div><div class="mini">Defects<br><small>Visible damage analysis</small></div></div></div>
+      <div class="arrow">↓</div><div class="step purple"><strong>05 · MAINTENANCE INTELLIGENCE</strong><small>Panel records · Inspection coverage · Maintenance status · Before/after comparison</small></div>
+      <div class="arrow">↓</div><div class="step red"><strong>06 · VISUALIZATION INTERFACE</strong><small>Annotated video · Panel records · Statistics · Alerts</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num" style="background:var(--green)">04</span><h2>Comparative study</h2></div>
+    <span class="tag" style="background:var(--green-light);color:var(--green)">Technical justification</span>
+    <p class="muted">We should compare approaches based on the needs of our application, rather than simply listing AI models.</p>
+    <table><thead><tr><th>Approach</th><th>Advantages</th><th>Limitations</th></tr></thead><tbody>
+      <tr><td><b>Manual inspection</b></td><td>Human interpretation; no model training required</td><td>Time-consuming; difficult to centralize</td></tr>
+      <tr><td><b>Detection only (YOLO)</b></td><td>Finds panels and visible objects</td><td>Does not maintain identities over time</td></tr>
+      <tr><td><b>Detection + tracking (YOLO + ByteTrack)</b></td><td>Links detections across consecutive frames</td><td>Does not independently classify panel condition</td></tr>
+      <tr><td><b>Detection + tracking + condition analysis</b></td><td>Supports inspection, condition records and maintenance logic</td><td>More complex; requires suitable annotated data</td></tr>
+    </tbody></table>
+    <div class="callout green"><div class="label">Our proposed approach</div><h3 style="margin:7px 0">YOLO + ByteTrack + Separate Condition-Analysis Modules</h3><p>This approach is selected because the project is specifically about visual tracking, and the tracking results will be used by our own maintenance-monitoring logic. It goes beyond displaying bounding boxes and IDs, as required by the teacher.</p></div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num" style="background:var(--yellow)">05</span><h2>Technical choices and justification</h2></div>
+    <span class="tag" style="background:var(--yellow-light);color:#9a690e">Proposed technology stack</span>
+    <table class="stack"><thead><tr><th>Component</th><th>Proposed technology</th><th>Role</th></tr></thead><tbody>
+      <tr><td>Programming</td><td>Python</td><td>Main development language</td></tr>
+      <tr><td>Image/video processing</td><td>OpenCV</td><td>Read frames, resize, process and annotate video</td></tr>
+      <tr><td>Panel detection</td><td>YOLO (Ultralytics)</td><td>Detect photovoltaic panels</td></tr>
+      <tr><td>Object tracking</td><td>ByteTrack</td><td>Associate detections across frames</td></tr>
+      <tr><td>Soiling analysis</td><td>To be selected</td><td>Analyze visible dust and dirt</td></tr>
+      <tr><td>Defect analysis</td><td>To be selected</td><td>Analyze visible surface damage</td></tr>
+      <tr><td>Interface</td><td>Streamlit (provisional)</td><td>Display video, results and panel records</td></tr>
+    </tbody></table>
+    <div class="callout yellow"><div class="label">Technical point to validate</div><b>Tracking IDs are not permanent physical identities.</b><p>ByteTrack can maintain IDs across consecutive frames, but it does not guarantee the same ID across separate videos or different inspection sessions. For before/after maintenance comparison, we will need a reliable way to associate the same physical panel, such as a fixed camera layout, panel map or visual re-identification.</p></div>
+  </section>
+
+  <section id="dataset">
+    <div class="section-head"><span class="section-num">06</span><h2>Dataset research</h2></div>
+    <p class="ds-sub reveal">How we select data for detection, soiling, defects and tracking.</p>
+
+    <div class="ds-block reveal">
+      <h3>1. What do we want to analyze?</h3>
+      <p class="ds-sub">For our first version, let's focus on two visual conditions:</p>
+      <div class="analyze-grid">
+        <article class="analyze-card">
+          <img src="assets/clean-panel.jpg" alt="Clean solar panel">
+          <h4>Clean panel</h4>
+          <span class="pill green">Normal appearance</span>
+        </article>
+        <article class="analyze-card">
+          <img src="assets/soiled-panel.jpg" alt="Soiled solar panel">
+          <h4>Soiled panel</h4>
+          <span class="pill orange">Needs inspection</span>
+        </article>
+        <article class="analyze-card">
+          <img src="assets/cracked-panel.jpg" alt="Cracked solar panel">
+          <h4>Cracked panel</h4>
+          <span class="pill red">Visible defect</span>
+        </article>
+        <article class="analyze-card">
+          <img src="assets/contamination.jpg" alt="Surface contamination on solar panel">
+          <h4>Surface contamination</h4>
+          <span class="pill orange">Needs inspection</span>
+        </article>
+      </div>
+      <p class="ds-foot">These are visual observations, not proof that a panel is electrically faulty. For example, detecting dust does not tell us exactly how much electricity the panel has lost.</p>
+    </div>
+
+    <div class="ds-block reveal">
+      <h3>2. Candidate datasets discovered</h3>
+      <p class="ds-sub">Click a title to open the full explanation. Links open the official source.</p>
+      <div class="candidate-list" id="candidate-list">
+
+        <article class="candidate" data-ds="eavise" tabindex="0" role="button">
+          <img class="candidate-thumb" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=80" alt="Aerial solar panels">
+          <div class="candidate-body">
+            <h3><span class="ds-link">1. EAVISE Solar Panel Dataset</span></h3>
+            <div class="badge-row"><span class="pill green">Strong detection candidate</span></div>
+            <div class="meta">KU Leuven · Aerial RGB imagery</div>
+            <ul>
+              <li>2,500 solar-panel annotations</li>
+              <li>Large aerial image and negative samples for training</li>
+              <li>Separate test image of an urban area (Sint-Truiden, Belgium)</li>
+            </ul>
+            <p class="limit"><b>Limitation:</b> Detection only — no soiling or defect labels, and no video sequences for tracking.</p>
+            <a class="ext-link" href="https://iiw.kuleuven.be/onderzoek/eavise/solarpaneldataset/home" target="_blank" rel="noopener" onclick="event.stopPropagation()">Dataset and downloads ↗</a>
+            <div><span class="source-chip"><i style="background:#4b7bec"></i> EAVISE</span></div>
+          </div>
+        </article>
+
+        <article class="candidate" data-ds="thermal" tabindex="0" role="button">
+          <img class="candidate-thumb" src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=400&q=80" alt="Thermal PV UAV">
+          <div class="candidate-body">
+            <h3><span class="ds-link">2. Thermal Images of Solar Panels with YOLO Annotations</span></h3>
+            <div class="badge-row"><span class="pill green">Useful detection alternative</span></div>
+            <div class="meta">Zenodo · UAV thermal imagery · YOLO-ready</div>
+            <ul>
+              <li>UAV thermal captures of photovoltaic modules</li>
+              <li>Bounding-box annotations compatible with YOLO workflows</li>
+              <li>Useful if we explore a thermal detection path later</li>
+            </ul>
+            <p class="limit"><b>Limitation:</b> Thermal modality differs from standard RGB — kept as an alternative, not the primary V1 path.</p>
+            <a class="ext-link" href="https://zenodo.org/records/7415472" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open on Zenodo ↗</a>
+            <div><span class="source-chip"><i style="background:#2ecc71"></i> Zenodo</span></div>
+          </div>
+        </article>
+
+        <article class="candidate" data-ds="pvsdl" tabindex="0" role="button">
+          <img class="candidate-thumb" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=400&q=80" alt="Soiling dataset">
+          <div class="candidate-body">
+            <h3><span class="ds-link">3. PVSDL — PV Soiling Detection Dataset</span></h3>
+            <div class="badge-row"><span class="pill green">Strong soiling candidate</span></div>
+            <div class="meta">Hugging Face · RGB panel close-ups</div>
+            <ul>
+              <li>1,700 RGB images (~806 MB)</li>
+              <li>Clean vs soiled labels (0 / 1)</li>
+              <li>Train / validation / test split already prepared</li>
+            </ul>
+            <p class="limit"><b>Limitation:</b> Classification only — does not locate panels and does not provide tracking video.</p>
+            <a class="ext-link" href="https://huggingface.co/datasets/asdmd/PVSDL_DATASET" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open PVSDL dataset ↗</a>
+            <div><span class="source-chip"><i style="background:#ffcd3c"></i> Hugging Face</span></div>
+          </div>
+        </article>
+
+        <article class="candidate" data-ds="pvmd" tabindex="0" role="button">
+          <img class="candidate-thumb" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=400&q=80" alt="PVMD faults">
+          <div class="candidate-body">
+            <h3><span class="ds-link">4. PVMD — Photovoltaic Module Dataset</span></h3>
+            <div class="badge-row"><span class="pill purple">Fault-analysis candidate</span></div>
+            <div class="meta">Mendeley Data · DJI Mavic 3 Thermal · CC BY 4.0</div>
+            <ul>
+              <li>1,000 images across hotspots, cracks and shading</li>
+              <li>Collected for automated fault detection research</li>
+              <li>Potential support for a visible-defect experiment</li>
+            </ul>
+            <p class="limit"><b>Limitation:</b> Image modality must be checked — thermal and RGB are not interchangeable.</p>
+            <a class="ext-link" href="https://data.mendeley.com/datasets/5ssmfpgrpc/1" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open PVMD dataset ↗</a>
+            <div><span class="source-chip"><i style="background:#e67e22"></i> Mendeley</span></div>
+          </div>
+        </article>
+
+        <article class="candidate" data-ds="bdappv" tabindex="0" role="button">
+          <img class="candidate-thumb" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=80" alt="BDAPPV arrays">
+          <div class="candidate-body">
+            <h3><span class="ds-link">5. BDAPPV — Aerial PV Arrays</span></h3>
+            <div class="badge-row"><span class="pill blue">RGB segmentation candidate</span></div>
+            <div class="meta">Crowdsourced · Google / IGN imagery · ~8.2 GB</div>
+            <ul>
+              <li>28,807 Google images and 13,303 segmentation masks</li>
+              <li>Installation-level masks rather than per-panel IDs</li>
+              <li>Optional for site mapping, not required for V1 tracking</li>
+            </ul>
+            <p class="limit"><b>Limitation:</b> Too coarse for panel-level maintenance records; heavy download for a semester MVP.</p>
+            <a class="ext-link" href="https://github.com/ignf/bdappv" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open BDAPPV resources ↗</a>
+            <div><span class="source-chip"><i style="background:#3498db"></i> BDAPPV</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="ds-block reveal">
+      <h3>3. Which dataset fits which task?</h3>
+      <table class="fit-table"><thead><tr><th>Dataset</th><th>Detection</th><th>Soiling</th><th>Defects</th><th>Tracking</th></tr></thead><tbody>
+        <tr><td><b>EAVISE</b></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+        <tr><td><b>Thermal PV UAV</b></td><td><span class="yes">Yes</span></td><td><span class="lim">Limited</span></td><td><span class="lim">Thermal faults</span></td><td><span class="no">No</span></td></tr>
+        <tr><td><b>PVSDL</b></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+        <tr><td><b>PVMD</b></td><td><span class="lim">Limited</span></td><td><span class="lim">Limited</span></td><td><span class="yes">Yes*</span></td><td><span class="no">No</span></td></tr>
+        <tr><td><b>BDAPPV</b></td><td><span class="lim">Array-level</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+      </tbody></table>
+      <p class="ds-note">*PVMD anomaly categories include hotspots, cracks and shading, but modality must be checked.</p>
+    </div>
+
+    <div class="ds-block reveal">
+      <h3>4. Proposed dataset combination</h3>
+      <div class="combo">
+        <div class="combo-item"><span class="pill green">Primary · Detection</span><div><h4>EAVISE</h4><p>Train and evaluate YOLO to locate individual solar panels in RGB aerial images.</p></div></div>
+        <div class="combo-item"><span class="pill green">Secondary · Condition</span><div><h4>PVSDL</h4><p>Train a separate classifier to distinguish clean from soiled panels.</p></div></div>
+        <div class="combo-item"><span class="pill orange">Optional · Defects</span><div><h4>PVMD / specialized sets</h4><p>Investigate whether available imagery can support our chosen visible-defect classes.</p></div></div>
+      </div>
+      <p class="ds-note">This combination covers detection and condition analysis without relying on a single dataset for every task.</p>
+    </div>
+
+    <div class="ds-block reveal">
+      <h3>5. Evaluation scenarios</h3>
+      <table class="scenarios"><thead><tr><th>Scenario</th><th>What we want to verify</th></tr></thead><tbody>
+        <tr><td>S1 — Panel detection</td><td>Can the model detect panels under different conditions?</td></tr>
+        <tr><td>S2 — Tracking</td><td>Can the system maintain consistent IDs across consecutive frames?</td></tr>
+        <tr><td>S3 — Soiling</td><td>Can it distinguish clean and visibly soiled surfaces?</td></tr>
+        <tr><td>S4 — Defect analysis</td><td>Can it identify the selected visible defect classes?</td></tr>
+        <tr><td>S5 — Inspection coverage</td><td>Can it identify which panels were inspected?</td></tr>
+        <tr><td>S6 — Maintenance comparison</td><td>Can it compare the same panel before and after intervention?</td></tr>
+        <tr><td>S7 — Unseen video</td><td>Does the application generalize to a new video without code changes or retraining?</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <!-- Dataset detail modal -->
+  <div class="modal-backdrop" id="ds-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title">
+      <div class="modal-hero" id="ds-modal-hero"></div>
+      <div class="modal-body">
+        <button class="modal-close" id="ds-modal-close" type="button" aria-label="Close">×</button>
+        <div class="ds-status" id="ds-modal-pills"></div>
+        <h2 id="ds-modal-title"></h2>
+        <p class="meta" id="ds-modal-meta"></p>
+        <div class="modal-stats" id="ds-modal-stats"></div>
+        <div id="ds-modal-body"></div>
+        <a class="primary" id="ds-modal-link" href="#" target="_blank" rel="noopener">Open official source ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="section-num">07</span><h2>Evaluation plan</h2></div>
+    <span class="tag">How will we measure success?</span>
+    <p class="muted">We need to evaluate both the computer vision models and the application functionality.</p>
+    <div class="eval-list">
+      <article class="card"><h3><span class="ico"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span> Detection</h3><ul><li>Precision</li><li>Recall</li><li>mAP</li></ul></article>
+      <article class="card"><h3><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19c2-6 4-8 8-8s6 2 8-8"/><circle cx="4" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="3" r="1.5" fill="currentColor" stroke="none"/></svg></span> Tracking</h3><ul><li>ID consistency</li><li>ID switches</li><li>IDF1 or HOTA, if supported by the evaluation setup</li></ul></article>
+      <article class="card"><h3><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V7l-8-4z"/></svg></span> Condition analysis</h3><ul><li>Precision and recall per condition class</li><li>Confusion matrix</li><li>Classification or segmentation metrics, depending on the selected method</li></ul></article>
+      <article class="card"><h3><span class="ico"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span> Application</h3><ul><li>Inspection coverage</li><li>Number of panels with identified issues</li><li>Correct association of maintenance records</li><li>Before/after comparison results</li></ul></article>
+    </div>
+    <p class="muted" style="font-size:.9rem;margin-top:14px">We will not invent numerical performance targets before testing. The objective is to define the metrics, run experiments and report actual results.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num" style="background:var(--red)">08</span><h2>Scope and future evolution</h2></div>
+    <span class="tag" style="background:var(--green-light);color:var(--green)">Version 1 — Semester project</span>
+    <div class="scope-grid">
+      <article class="scope current"><h3><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> In scope</h3><ul><li>Solar panel detection and tracking.</li><li>Visible soiling and defect analysis.</li><li>Inspection coverage and maintenance records.</li><li>Before/after condition comparison where the same panel can be identified.</li><li>Video visualization and results dashboard.</li></ul></article>
+      <article class="scope future"><h3><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg> Version 2 — Future extension</h3><ul><li>Integration of solar production and weather data.</li><li>Prediction of energy production.</li><li>Analysis of production before and after cleaning or repair.</li><li>Estimation of energy losses associated with soiling or defects.</li><li>Maintenance prioritization based on estimated energy impact.</li></ul></article>
+    </div>
+    <div class="callout purple"><div class="label">Why keep Version 2 separate?</div><p>Computer vision can assess visible conditions, but reliable energy-production prediction needs additional information such as irradiance, temperature, weather and historical production measurements.</p></div>
+  </section>
+
+  <div class="final">
+    <div class="final-image"></div>
+    <div class="final-copy"><span class="eyebrow">Final framing · SolarVision</span><h2>From visual inspection to intelligent maintenance monitoring.</h2><p>Our objective is to transform video-based solar panel inspection into a structured process that detects visible issues, tracks panels over time, and supports maintenance decisions.</p><div class="final-meta"><span>SOLARVISION</span><span>SAFA &amp; YAHIA · 2026–2027</span></div></div>
+  </div>
+
+  <footer>SOLARVISION · Project framing · Semester 2026–2027</footer>
+</main>
+<script>
+const DATASETS = {
+  eavise: {
+    title: "EAVISE Solar Panel Dataset",
+    meta: "KU Leuven · EAVISE research group · Aerial RGB · Flanders / AGIV imagery",
+    pills: [['green','Strong detection candidate']],
+    hero: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
+    stats: [['2,500','Annotations'],['16k×16k','Neg. image'],['Urban','Test scene']],
+    link: "https://iiw.kuleuven.be/onderzoek/eavise/solarpaneldataset/home",
+    linkLabel: "Dataset and downloads ↗",
+    html: `
+      <p><b>What it is.</b> A public aerial RGB dataset for detecting solar-panel installations in orthophotos. Positive crops are annotated; a large negative aerial image supplies hard background samples.</p>
+      <p><b>Why SolarVision needs it.</b> Our first computer-vision block is panel detection. EAVISE gives YOLO the supervision that soiling datasets do not provide.</p>
+      <ul>
+        <li>About 2,500 panel annotations for training</li>
+        <li>16 000×16 000 aerial image with panels blacked out (negatives)</li>
+        <li>Urban test image of Sint-Truiden at 25 cm/px</li>
+      </ul>
+      <p><b>Role in our stack.</b> Train / evaluate YOLO → bounding boxes per panel → feed ByteTrack on video.</p>
+      <p class="muted" style="font-size:.88rem;margin-top:12px">Citation required (Puttemans et al., GEOBIA 2016). Annotations may need conversion to YOLO TXT.</p>`
+  },
+  thermal: {
+    title: "Thermal Images of Solar Panels with YOLO Annotations",
+    meta: "Zenodo · UAV thermal imagery · YOLO-ready labels",
+    pills: [['green','Useful detection alternative']],
+    hero: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1400&q=80",
+    stats: [['UAV','Capture'],['YOLO','Labels'],['Thermal','Modality']],
+    link: "https://zenodo.org/records/7415472",
+    linkLabel: "Open on Zenodo ↗",
+    html: `
+      <p><b>What it is.</b> A Zenodo release of UAV thermal solar-panel images with bounding-box annotations suitable for YOLO training.</p>
+      <p><b>Why list it.</b> It is a documented detection alternative if we later explore thermal inspection. For V1 we stay on RGB imagery.</p>
+      <p><b>Limitation.</b> Thermal and RGB are different modalities — a model trained here will not transfer cleanly to RGB video.</p>`
+  },
+  pvsdl: {
+    title: "PVSDL — PV Soiling Detection",
+    meta: "Hugging Face · asdmd/PVSDL_DATASET · RGB close-ups · ~806 MB",
+    pills: [['green','Strong soiling candidate']],
+    hero: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1400&q=80",
+    stats: [['1,700','Images'],['2','Classes'],['3-way','Split']],
+    link: "https://huggingface.co/datasets/asdmd/PVSDL_DATASET",
+    linkLabel: "Open PVSDL dataset ↗",
+    html: `
+      <p><b>What it is.</b> An RGB soiling set where each image is labeled <b>clean (0)</b> or <b>soiled (1)</b> in the filename.</p>
+      <p><b>Why SolarVision needs it.</b> YOLO finds panels; it does not say whether they are dirty. PVSDL trains the condition-analysis classifier used for “needs inspection” decisions.</p>
+      <ul>
+        <li>Train / validation / test folders already prepared</li>
+        <li>Dust, bird droppings and debris grouped as soiled</li>
+        <li>Fits a classic transfer-learning classification setup</li>
+      </ul>
+      <p><b>With tracking.</b> For each tracked panel crop, run the soiling classifier and store the result on that tracking ID.</p>`
+  },
+  pvmd: {
+    title: "PVMD — Photovoltaic Module Dataset",
+    meta: "Mendeley Data · DJI Mavic 3 Thermal · Hotspots / Cracks / Shading · CC BY 4.0",
+    pills: [['purple','Fault-analysis candidate']],
+    hero: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=80",
+    stats: [['1,000','Images'],['3','Fault classes'],['UAV','Capture']],
+    link: "https://data.mendeley.com/datasets/5ssmfpgrpc/1",
+    linkLabel: "Open PVMD dataset ↗",
+    html: `
+      <p><b>What it is.</b> 1 000 UAV images grouped into hotspots (350), cracks (350) and shading (300).</p>
+      <p><b>Caution.</b> Thermal and RGB are not interchangeable. We only adopt PVMD if our defect module uses the same camera type; otherwise we keep defects optional for V1.</p>`
+  },
+  bdappv: {
+    title: "BDAPPV — Aerial PV Arrays",
+    meta: "Crowdsourced aerial PV · Google + IGN · Segmentation masks · ~8.2 GB",
+    pills: [['blue','RGB segmentation candidate']],
+    hero: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=80",
+    stats: [['28.8k','Google imgs'],['13.3k','Masks'],['~8.2 GB','Size']],
+    link: "https://github.com/ignf/bdappv",
+    linkLabel: "Open BDAPPV resources ↗",
+    html: `
+      <p><b>What it is.</b> Large-scale aerial imagery with installation-level segmentation masks — useful for rooftop mapping, not for per-panel tracking IDs.</p>
+      <p><b>For SolarVision V1:</b> optional only. Too heavy and too coarse for maintenance-per-panel logic.</p>`
+  }
+};
+
+const backdrop = document.getElementById('ds-modal');
+const hero = document.getElementById('ds-modal-hero');
+const title = document.getElementById('ds-modal-title');
+const meta = document.getElementById('ds-modal-meta');
+const pills = document.getElementById('ds-modal-pills');
+const stats = document.getElementById('ds-modal-stats');
+const body = document.getElementById('ds-modal-body');
+const link = document.getElementById('ds-modal-link');
+
+function openDataset(id){
+  const d = DATASETS[id];
+  if(!d) return;
+  hero.style.backgroundImage = `linear-gradient(0deg,#fff0,#fff0),url("${d.hero}")`;
+  title.textContent = d.title;
+  meta.textContent = d.meta;
+  pills.innerHTML = d.pills.map(([c,t]) => `<span class="pill ${c}">${t}</span>`).join('');
+  stats.innerHTML = d.stats.map(([v,l]) => `<div class="modal-stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  body.innerHTML = d.html;
+  link.href = d.link;
+  link.textContent = d.linkLabel;
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeDataset(){
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.candidate').forEach(card => {
+  const id = card.dataset.ds;
+  const go = () => openDataset(id);
+  card.addEventListener('click', go);
+  card.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); }});
+});
+document.getElementById('ds-modal-close').addEventListener('click', closeDataset);
+backdrop.addEventListener('click', e => { if(e.target === backdrop) closeDataset(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeDataset(); });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<a href="index.html" style="position:fixed;top:16px;left:16px;z-index:99;background:#0f172a;color:#fff;text-decoration:none;font:600 14px Segoe UI,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.2)">← Back to the report</a>
+</body>
+</html>

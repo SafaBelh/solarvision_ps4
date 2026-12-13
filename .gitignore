@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime output of the app (one JSON report per inspection)
+data/inspections/
+
+# editor tooling
+.github/modernize/

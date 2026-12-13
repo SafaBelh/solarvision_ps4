@@ -1,0 +1,4 @@
+# Vercel only publishes the static website in docs/ (report, flow, framing, demo video)
+/*
+!/docs
+!/vercel.json

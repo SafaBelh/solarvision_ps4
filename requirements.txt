@@ -1,0 +1,11 @@
+opencv-python
+numpy
+torch          # CPU version: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torchvision
+supervision
+trackers       # ByteTrack implementation (Roboflow)
+streamlit
+pandas
+scikit-learn
+matplotlib
+kagglehub      # downloads the training dataset

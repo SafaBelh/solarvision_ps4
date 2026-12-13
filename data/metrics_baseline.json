@@ -1,0 +1,5 @@
+{
+  "test_accuracy_kaggle": 0.8947368421052632,
+  "test_accuracy_aerial": 0.5,
+  "aerial_clean_predicted_damaged": 0.037037037037037035
+}
